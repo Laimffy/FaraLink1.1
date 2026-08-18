@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-pine-900 text-parchment font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  /* Visible keyboard focus everywhere — critical for field-tablet accessibility */
+  :focus-visible {
+    outline: 3px solid theme("colors.signal.DEFAULT");
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply min-h-touch inline-flex items-center justify-center rounded-xl bg-signal px-6
+      font-display text-base font-semibold text-pine-950 shadow-card transition-transform
+      active:scale-[0.97] hover:bg-signal-dim;
+  }
+  .btn-secondary {
+    @apply min-h-touch inline-flex items-center justify-center rounded-xl border-2 border-pine-600
+      bg-pine-800 px-6 font-display text-base font-semibold text-parchment transition-colors
+      active:scale-[0.97] hover:border-signal;
+  }
+  .card {
+    @apply rounded-2xl border border-pine-700 bg-pine-800 p-5 shadow-card;
+  }
+}
